@@ -80,7 +80,7 @@ TPM --> |enabled_by|TECH
 %% =========================
 %% Context Layers
 %% =========================
-subgraph BC["Business Context"]
+subgraph BC["Business Context (HERM)"]
   TRM["Technology Capability Reference Model"]
   BRM["Business Capability Reference Model"]
   ARM["Application Capability Reference Model"]
@@ -187,7 +187,7 @@ This separation is essential for scalability across:
 
 ## 2. Business & Threat Context (Why Controls Exist)
 ### Business Context
-The Business Reference Models (BRM, ARM, DRM, TRM) define:
+For higher education, the business context is the **CAUDIT Higher Education Reference Models (HERM)**. Its Business, Application, Data and Technology Reference Models (BRM, ARM, DRM, TRM) define:
 * what capabilities the institution must deliver,
 * what assets matter (applications, data, technology),
 * and where accountability lies.
