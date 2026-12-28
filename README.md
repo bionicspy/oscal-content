@@ -6,6 +6,24 @@ This repository is an **experimental research and exploration space** for modeli
 
 The work intentionally separates standards and regulations, capability patterns, solution architectures, and implementation benchmarks in order to test whether such abstractions can realistically support automation, traceability, and risk reasoning at large scale. Any resemblance to real governance structures, controls, or operating procedures is conceptual only. **Use at your own risk, for research and experimentation purposes only.**
 
+## Design Intent
+
+The goal is to give IT teams **applicable controls in context**, not a list of controls.
+
+Handing a team a control catalogue (for example, NIST SP 800‑53) leaves them to decide which controls apply to their system, why, and how they relate to the systems around them. This repository explores a different approach: requirements are expressed once, in context, and composed into each system so that a team sees only what applies to it, and the reason it applies.
+
+The design aims to articulate five qualities:
+
+| Quality | Achieved through | What it means here |
+|---|---|---|
+| **Digital trust** | Assertions | Trust patterns assert *what must be true* for a capability. A System Security & Privacy Plan (SSPP) claims conformance to those assertions and is assessed against them. |
+| **Transparency** | Layering and continuous monitoring | Each layer traces to the next: business capability (HERM) and threat context → trust pattern → SSPP template → deployment SSPP → evidence → findings → POA&Ms. Layering shows *why* a control applies; continuous monitoring shows *whether* it is being met. |
+| **Consistency** | Reuse of common components and patterns | Requirements are defined once and reused. Shared trust services (identity, DNS, cloud and so on) are assessed once in foundational SSPPs and inherited by the systems that depend on them. |
+| **Agility** | Common components that change in one place | When a regulatory requirement or threat changes, the affected pattern or common component is updated once, and every system composed from it inherits the change, rather than each system's control list being revised by hand. |
+| **Competence** | Roles aligned to the NIST NICE Workforce Framework (SP 800‑181) | Every assertion needs people with the skills to implement, operate, monitor and govern it. Roles are expressed once, aligned to NICE work roles and their tasks, knowledge and skills, and referenced wherever a pattern, template or SSPP assigns responsibility. This makes visible *who* is accountable for each trust assertion and *what competencies* are needed to meet it, and gives findings and POA&Ms an accountable role with the capacity to act on them. |
+
+A design choice in this repository is judged by whether it supports these qualities: a change should be made in one place and flow through composition, and teams should receive controls with their context rather than raw control lists or controls duplicated per technology.
+
 ```mermaid
 flowchart LR
     %% Direction
